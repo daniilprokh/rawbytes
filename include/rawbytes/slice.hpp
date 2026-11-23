@@ -133,7 +133,6 @@ public:
     void RemoveLeft(Size size)
     {
         RAWBYTES_ASSERT_TRUE(HasSize(size), "SAMPLE TEXT");
-        RAWBYTES_ASSERT_NE(ptr_.Get(), nullptr, "SAMPLE TEXT");
         size_ -= size;
         if (size_ == 0) {
             ptr_.Reset();
@@ -153,7 +152,6 @@ public:
     void RemoveRight(Size size)
     {
         RAWBYTES_ASSERT_TRUE(HasSize(size), "SAMPLE TEXT");
-        RAWBYTES_ASSERT_NE(ptr_.Get(), nullptr, "SAMPLE TEXT");
         size_ -= size;
         if (size_ == 0) {
             ptr_.Reset();
@@ -213,7 +211,6 @@ public:
         RAWBYTES_ASSERT_LT(pos, size_, "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(size), "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(pos + size), "SAMPLE TEXT");
-        RAWBYTES_ASSERT_NE(ptr_.Get(), nullptr, "SAMPLE TEXT");
         slice = Slice<U>(ptr_ + pos, size);
     }
     template <RawByte U>
@@ -311,7 +308,6 @@ public:
         RAWBYTES_ASSERT_LT(pos, size_, "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(size), "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(pos + size), "SAMPLE TEXT");
-        RAWBYTES_ASSERT_NE(ptr_.Get(), nullptr, "SAMPLE TEXT");
         std::memcpy(dst, ptr_.GetByte() + pos, size);
     }
 
@@ -373,7 +369,6 @@ public:
         RAWBYTES_ASSERT_LT(pos, size_, "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(sizeof(R)), "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(pos + sizeof(R)), "SAMPLE TEXT");
-        RAWBYTES_ASSERT_NE(ptr_.Get(), nullptr, "SAMPLE TEXT");
         std::memcpy(to, ptr_.GetByte() + pos, sizeof(R));
     }
     template <Raw R>
@@ -511,7 +506,6 @@ public:
         RAWBYTES_ASSERT_LT(pos, size_, "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(sizeof(R)), "SAMPLE TEXT");
         RAWBYTES_ASSERT_TRUE(HasSize(pos + sizeof(R)), "SAMPLE TEXT");
-        RAWBYTES_ASSERT_NE(ptr_.Get(), nullptr, "SAMPLE TEXT");
         ptr = ptr_ + pos;
     }
     template <Raw R>
