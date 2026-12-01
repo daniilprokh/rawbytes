@@ -599,12 +599,14 @@ public:
     }
 
     template <RawByte U = T>
+    requires traits::ConstImplicationWith<T, U>
     U* Begin() const
     {
         return ptr_.template Get<U>();
     }
 
     template <RawByte U = T>
+    requires traits::ConstImplicationWith<T, U>
     U* End() const
     {
         Ptr<T> end = ptr_ + size_;
