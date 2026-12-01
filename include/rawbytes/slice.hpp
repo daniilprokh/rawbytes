@@ -632,4 +632,11 @@ private:
     Size size_{ 0 };
 };
 
+template <RawByte T>
+requires traits::NonConst<T>
+using WritableSlice = Slice<T>;
+
+template <RawByte T>
+using ReadableSlice = Slice<std::add_const_t<T>>;
+
 RAWBYTES_NAMESPACE_END
