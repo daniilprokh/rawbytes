@@ -140,11 +140,7 @@ public:
     {
         RAWBYTES_ASSERT_TRUE(HasSize(size), "SAMPLE TEXT");
         size_ -= size;
-        if (size_ == 0) {
-            ptr_.Reset();
-        } else {
-            ptr_ += size;
-        }
+        ptr_ += size;
     }
     [[nodiscard]] bool RemoveLeftCheck(Size size)
     {
@@ -159,9 +155,6 @@ public:
     {
         RAWBYTES_ASSERT_TRUE(HasSize(size), "SAMPLE TEXT");
         size_ -= size;
-        if (size_ == 0) {
-            ptr_.Reset();
-        }
     }
     [[nodiscard]] bool RemoveRightCheck(Size size)
     {
@@ -174,7 +167,6 @@ public:
 
     void RemoveAll()
     {
-        ptr_.Reset();
         size_ = 0;
     }
 
